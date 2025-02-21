@@ -1,0 +1,77 @@
+= A comparison of DSL vs LLM for specifying poses for 3D models
+
+When defining 3D character poses, there are two primary approaches:
+
+. *Natural Language Input with LLM Assistance* – A non-technical user provides a high-level natural language description with limited inputs. The Large Language Model (LLM) acts as a generative filler, creatively adding missing details to produce a complete pose description.
+
+. *Domain-Specific Language (DSL)* – A structured, formal language specifically designed for pose specification, ensuring precision, consistency, and control over the final output.
+
+Ultimately, both approaches aim to generate standards-based pose definitions, such as those used in UsdSkel within Universal Scene Description (USD). However, they each come with distinct advantages and trade-offs.
+
+== Key Considerations in Pose Specification
+
+. *Vocabulary: How much expressiveness is required to define a pose?*
+
+* A DSL allows for precise, well-defined vocabulary tailored for pose specification. The comprehensiveness of the DSL depends on how exhaustive its underlying vocabulary is.
+* LLMs, on the other hand, rely on natural language, meaning they can interpret diverse descriptions. However, they may introduce hallucinations, misinterpretations, or inconsistencies in following user intent.
+
+. *Level of Detail: At what granularity should a pose be defined?*
+
+* LLMs provide the advantage of high-level abstraction, requiring minimal effort from the user. They can infer missing details and generate comprehensive poses based on context. However, their outputs are non-deterministic, leading to challenges in reproducibility.
+* DSLs, in contrast, impose a structured, rule-based approach, ensuring consistent and reproducible results. While extending a DSL requires manually defining new entities, constraints, and operations, it provides far greater control over granularity and allows multi-level abstraction.
+
+== Strengths and Weaknesses of Each Approach
+|===
+|*Feature*	|*Natural Language + LLM*	|*DSL-Based Pose Specification*
+|Ease of Use	
+|High (for non-technical users)	
+|Requires learning syntax and structure
+
+|Flexibility	
+|High (infers missing details)	
+|Limited to predefined vocabulary
+
+|Precision	
+|Moderate (risk of hallucinations)	
+|High (strict definitions and rules)
+
+|Consistency	
+|Low (varies across runs)	
+|High (deterministic output)
+
+|Extensibility	
+|Requires additional training	
+|Can be expanded by adding new constructs
+
+|Interoperability	
+|Can be mapped to UsdSkel but may require correction	
+|Directly aligns with UsdSkel standards
+|===
+
+== Hybrid Approach: Combining LLMs and DSLs
+
+A promising strategy is a hybrid approach, where:
+
+. An LLM generates the initial scene description in USD, incorporating pose elements in UsdSkel.
+. A DSL serves as a structured layer to refine and override the pose description, ensuring accuracy and consistency.
+
+This method benefits from the intuitive input and generative capabilities of LLMs while maintaining DSL-driven precision. The DSL can function as a post-processing layer to enforce prompt adherence, avoid hallucinations, and provide determinism.
+
+== DSL as a Multi-Level Abstraction Tool
+
+A DSL can be layered into different levels of abstraction:
+
+* Higher-Level DSLs: Allow intuitive interaction, like natural language-like rules (e.g., "arms raised at 45 degrees").
+* Lower-Level DSLs: Translate higher-level descriptions into detailed pose definitions in UsdSkel.
+* Code Generation: High-level DSLs can generate lower-level DSLs, making them adaptable across multiple tools.
+
+For instance, UsdSkel can be seen as an intermediate DSL, which can further be mapped to tool-specific formats like Daz DUF files.
+
+== Final Thought: DSL Development vs. LLM Training
+
+As AI evolves, overcoming hallucination, consistency, and adherence challenges will determine whether training an LLM on specific vocabulary becomes preferable over manually defining a DSL. The key trade-off is:
+
+* DSL Approach: Requires structured design but ensures predictable results.
+* LLM-Based Approach: Provides flexibility but lacks precision without extensive fine-tuning.
+
+Ultimately, the choice depends on the target audience — whether precision and determinism (favoring DSLs) or ease of use and abstraction (favoring LLMs) is the priority.
